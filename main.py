@@ -1,9 +1,14 @@
 import os
 
+# Revised: make the monthly-vs-every-minute math explicit
+# (1,440 runs/day x 30 days = 43,200) and tighten the punchline.
 LINE = (
-    "Sorry, '* * * * *' looked like a five-star review, so your monthly "
-    "job did 1,440 encores a day. The inbox begs for an intermission."
+    "Sorry — I read '* * * * *' as five stars, so your monthly job ran "
+    "every minute: 43,200 encores in 30 days. The inbox wants a union."
 )
+
+assert "\n" not in LINE, "entry must be exactly one line"
+assert len(LINE) <= 140, f"entry is {len(LINE)} chars, limit is 140"
 
 
 def main():
